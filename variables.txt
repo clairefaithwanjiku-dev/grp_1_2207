@@ -1,0 +1,104 @@
+LOST AND FOUND MANAGER - VARIABLE NAMING AND DATA TYPES (VB.NET)
+
+Naming convention
+  - Variables and parameters: camelCase          (studentId, itemName)
+  - Classes, Subs, Functions: PascalCase          (LoginForm, AddItem)
+  - Constants: UPPER_SNAKE_CASE                   (EVENT_DURATION_DAYS)
+  - Controls use a 3-letter prefix:
+      txt = TextBox, btn = Button, lbl = Label, cmb = ComboBox,
+      dgv = DataGridView, dtp = DateTimePicker
+      (txtUsername, btnLogin, dgvItems)
+  - Names describe the data. No abbreviations like "usr" or "pwd".
+
+==================================================
+GROUP 1: LOGIN / AUTHENTICATION
+==================================================
+Dim username As String
+  - Text identifier chosen by the user. It may mix letters, digits and
+    symbols, so it cannot be a number.
+
+Dim passwordHash As String
+  - Never store the raw password. A hash is a long run of hex or base64
+    characters, so String is the only fit.
+
+Dim role As String
+  - "Admin" or "Student". A readable text label. (Can become an Enum later.)
+
+Dim isLoggedIn As Boolean
+  - Only two states: logged in or not. Boolean is the smallest, clearest
+    type and works directly in If conditions.
+
+Dim loginAttempts As Integer
+  - Whole-number counter (0, 1, 2...). Never fractional. Integer is enough,
+    since Long would waste memory for a value that stays tiny.
+
+Dim lastLoginTime As DateTime
+  - Needs real date and time comparison and formatting, which a String
+    cannot do safely.
+
+==================================================
+GROUP 2: STUDENT DETAILS
+==================================================
+Dim studentId As String
+  - Registration numbers like C025-01-1224/2026 contain letters, dashes
+    and slashes. We never do arithmetic on them, so String.
+
+Dim fullName As String
+  - Free text with spaces and possibly hyphens or apostrophes.
+
+Dim phoneNumber As String
+  - A phone number is an identifier, not a quantity, so String and not
+    Integer or Long.
+      1) A leading 0 or a +254 prefix would be lost in a number type.
+      2) We never add or average phone numbers.
+      3) Users may type spaces or dashes (0712 345 678).
+      4) Integer is too small for a 10-digit number anyway.
+
+Dim email As String
+  - Text containing @ and dots.
+
+==================================================
+GROUP 3: ITEM DETAILS (LOST / FOUND)
+==================================================
+Dim itemId As Integer
+  - Unique whole number, auto-incremented, quick to compare and index.
+    (Becomes the primary key if a database is used.)
+
+Dim itemName As String
+  - Short text such as "Black backpack".
+
+Dim itemDescription As String
+  - Longer free text (colour, brand, marks).
+
+Dim category As String
+  - Label such as "Electronics", "Clothing", "Documents", "Keys".
+
+Dim status As String
+  - "Lost", "Found" or "Claimed". A text label, easy to display and filter.
+
+Dim locationFound As String
+  - Free text such as "Hall B" or "Cafeteria".
+
+Dim dateReported As DateTime
+  - A real date type lets us sort, filter by day and compute how long an
+    item has been unclaimed.
+
+Dim isClaimed As Boolean
+  - Claimed or not. A simple yes/no flag.
+
+==================================================
+GROUP 4: EVENT / SYSTEM
+==================================================
+Dim eventName As String
+  - Text name of the two-week cohort event.
+
+Dim eventStartDate As DateTime
+Dim eventEndDate As DateTime
+  - Real dates so the system can check whether a report falls inside the
+    two-week window.
+
+Const EVENT_DURATION_DAYS As Integer = 14
+  - Fixed whole number. Const stops it being changed by accident.
+
+Dim totalItemsReported As Integer
+  - Counter for the dashboard. Whole number that only increases.
