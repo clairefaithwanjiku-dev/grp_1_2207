@@ -1,0 +1,15 @@
+Dim categoryHints As New Dictionary(Of String, String)
+  - Key/value pairs: the key is a category name, the value is its hint.
+    Example: "Electronics" gives "Note the brand, colour and lock screen."
+    Used in cboCategory_SelectedIndexChanged. ContainsKey checks the category exists
+    and categoryHints(chosen) returns the hint for lblHint. A dictionary finds a hint
+    by name directly, so no loop is needed.
+
+Dim errors As New List(Of String)
+  - A resizable list of text values. Each failed check adds the field name with
+    errors.Add("item name"). If errors.Count = 0 the form is valid and SaveItem runs.
+    A list suits this because the number of errors changes on every click.
+
+Dim dt As DataTable
+  - A table of rows and columns held in memory. GetTable() in modDatabase returns one.
+    SaveItem reads the highest existing ItemID with GetTable("SELECT ...").Rows(0)(0).

@@ -1,0 +1,26 @@
+If ... End If
+  - btnSave_Click runs one If per required field (item name, category, location, secret
+    detail). An empty field sets an error icon and adds to the errors list.
+    A final  If errors.Count = 0 Then SaveItem()  saves only when every check passed.
+
+If ... Else
+  - cboCategory_SelectedIndexChanged: if categoryHints.ContainsKey(chosen) show the hint,
+    otherwise clear the label.
+  - btnUpload_Click: If dialog.ShowDialog() = DialogResult.OK runs only when a file is picked.
+  - SaveItem: If selectedPhotoPath <> "" copies the photo only when one was chosen.
+
+Select Case
+  - cboCategory_SelectedIndexChanged: sets the hint colour. Documents is orange,
+    Electronics is blue, Case Else (any other category) is grey.
+
+Try ... Catch
+  - SaveItem: Catch ex As Exception shows "Could not save" if the database or photo copy fails.
+  - btnUpload_Click: Catch shows "That file could not be opened as an image."
+
+Using ... End Using
+  - The OpenFileDialog and the loaded Image are wrapped in Using so they are released
+    automatically when the block ends.
+
+Event handlers
+  - btnSave.Click, btnUpload.Click, cboCategory.SelectedIndexChanged and the TextChanged
+    events in ClearError run only when the user acts. They drive the whole form.
