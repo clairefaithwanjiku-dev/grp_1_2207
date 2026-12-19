@@ -33,7 +33,7 @@ Namespace My
         
         <Global.System.Diagnostics.DebuggerStepThroughAttribute()>  _
         Protected Overrides Sub OnCreateMainForm()
-            Me.MainForm = Global.LostFoundManager.frmLogin
+            Me.MainForm = Global.LostFoundManager.frmSplash
         End Sub
         
         <Global.System.Diagnostics.DebuggerStepThroughAttribute()>  _

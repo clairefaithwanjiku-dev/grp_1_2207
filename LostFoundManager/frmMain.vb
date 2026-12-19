@@ -1,5 +1,8 @@
 ﻿Public Class frmMain
     Public Shared Event ItemsChanged()
+    Public Shared Sub NotifyItemsChanged()
+        RaiseEvent ItemsChanged()
+    End Sub
     Private content As Panel
     Private pnlDash As Panel
     Private ReadOnly lblHello As New Label()
@@ -35,7 +38,9 @@
         lblCohort.Font = New Font("Segoe UI", 10, FontStyle.Bold)
         lblCohort.AutoSize = True : lblCohort.Location = New Point(20, 42)
         lblClock.Font = New Font("Segoe UI", 10)
-        lblClock.AutoSize = True : lblClock.Location = New Point(300, 42)
+        lblClock.AutoSize = True
+        lblClock.Anchor = AnchorStyles.Top Or AnchorStyles.Right
+        lblClock.Location = New Point(560, 14)
         header.Controls.AddRange(New Control() {lblHello, lblCohort, lblClock})
 
         ' ---- KPI cards ----
@@ -86,6 +91,7 @@
     End Function
 
     Public Sub RefreshKPIs()
+
         Try
             lblTotal.Text = GetTable("SELECT COUNT(*) FROM Items").Rows(0)(0).ToString()
             lblUnclaimed.Text = GetTable("SELECT COUNT(*) FROM Items WHERE Status<>'Returned'").Rows(0)(0).ToString()
