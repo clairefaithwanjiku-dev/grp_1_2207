@@ -38,6 +38,7 @@ Partial Class frmItemEntry
         picItem = New PictureBox()
         btnUpload = New Button()
         btnSave = New Button()
+        lblHint = New Label()
         CType(picHidden, ComponentModel.ISupportInitialize).BeginInit()
         CType(picItem, ComponentModel.ISupportInitialize).BeginInit()
         SuspendLayout()
@@ -178,11 +179,20 @@ Partial Class frmItemEntry
         btnSave.Text = "Save Item"
         btnSave.UseVisualStyleBackColor = True
         ' 
+        ' lblHint
+        ' 
+        lblHint.ForeColor = Color.DimGray
+        lblHint.Location = New Point(170, 106)
+        lblHint.Name = "lblHint"
+        lblHint.Size = New Size(250, 20)
+        lblHint.TabIndex = 16
+        ' 
         ' frmItemEntry
         ' 
         AutoScaleDimensions = New SizeF(7F, 15F)
         AutoScaleMode = AutoScaleMode.Font
         ClientSize = New Size(800, 450)
+        Controls.Add(lblHint)
         Controls.Add(btnSave)
         Controls.Add(btnUpload)
         Controls.Add(picItem)
@@ -224,5 +234,6 @@ Partial Class frmItemEntry
     Friend WithEvents picItem As PictureBox
     Friend WithEvents btnUpload As Button
     Friend WithEvents btnSave As Button
+    Friend WithEvents lblHint As Label
 
 End Class
