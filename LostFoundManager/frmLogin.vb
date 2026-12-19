@@ -60,6 +60,7 @@ Public Class frmLogin
             Hide()
         Else
             attempts += 1
+            ShakeForm()
             lblError.Text = $"Invalid login. Attempt {attempts} of 3."
             txtPassword.Clear()
             txtPassword.Focus()
@@ -80,5 +81,14 @@ Public Class frmLogin
 
     Private Sub frmLogin_FormClosed(sender As Object, e As FormClosedEventArgs) Handles MyBase.FormClosed
         Application.Exit()
+
+    End Sub
+    Private Async Sub ShakeForm()
+        Dim origin As Integer = Left
+        For i As Integer = 0 To 7
+            Left = origin + If(i Mod 2 = 0, 12, -12)
+            Await Task.Delay(30)
+        Next
+        Left = origin
     End Sub
 End Class
