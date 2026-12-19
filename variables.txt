@@ -124,3 +124,15 @@ Dim savedPhoto As String
 
 Dim chosen As String
   - The category currently selected, used to look up its hint.
+
+Dim box As TextBox
+  - Loop variable in SaveItem. Holds each text box in turn while the form is cleared.
+
+Dim files() As String
+  - Paths of the files dropped onto the photo box.
+
+Dim allowed() As String
+  - The accepted image extensions: .jpg, .jpeg, .png and .bmp.
+
+Dim ext As String
+  - File extension of the dropped file, in lower case, checked against allowed.

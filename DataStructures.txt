@@ -13,3 +13,10 @@ Dim errors As New List(Of String)
 Dim dt As DataTable
   - A table of rows and columns held in memory. GetTable() in modDatabase returns one.
     SaveItem reads the highest existing ItemID with GetTable("SELECT ...").Rows(0)(0).
+
+Dim allowed() As String = {".jpg", ".jpeg", ".png", ".bmp"}
+  - A fixed-size array of text values. picItem_DragDrop uses Array.IndexOf(allowed, ext)
+    to check the dropped file is an image. It is an array because the list never changes.
+
+{txtItemName, txtDescription, txtLocation, txtSecretDetail}
+  - An array of TextBox controls built inline. The For Each loop in SaveItem goes through it.

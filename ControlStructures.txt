@@ -24,3 +24,11 @@ Using ... End Using
 Event handlers
   - btnSave.Click, btnUpload.Click, cboCategory.SelectedIndexChanged and the TextChanged
     events in ClearError run only when the user acts. They drive the whole form.
+
+For Each ... Next
+  - SaveItem: For Each box As TextBox In {txtItemName, txtDescription, txtLocation,
+    txtSecretDetail} runs box.Clear() on each one after a successful save.
+
+If ... Return
+  - picItem_DragDrop: if the file extension is not in the allowed array, a message is
+    shown and Return exits the Sub early so nothing is loaded.

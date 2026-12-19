@@ -80,11 +80,11 @@ Public Class frmItemEntry
             Dim toast As New frmToast("✓ Item " & newItemID & " logged successfully")
             toast.Show()
 
-            txtItemName.Clear()
+            For Each box As TextBox In {txtItemName, txtDescription, txtLocation, txtSecretDetail}
+                box.Clear()
+            Next
+
             cboCategory.SelectedIndex = -1
-            txtDescription.Clear()
-            txtLocation.Clear()
-            txtSecretDetail.Clear()
             picItem.Image = Nothing
             selectedPhotoPath = ""
             lblHint.Text = ""
@@ -93,9 +93,7 @@ Public Class frmItemEntry
         End Try
     End Sub
 
-    Private Sub picItem_Click(sender As Object, e As EventArgs) Handles picItem.Click
 
-    End Sub
 
     Private Sub frmItemEntry_Load(sender As Object, e As EventArgs) Handles MyBase.Load
 
@@ -130,5 +128,37 @@ Public Class frmItemEntry
 
     Private Sub ClearError(sender As Object, e As EventArgs) Handles txtItemName.TextChanged, txtLocation.TextChanged, txtSecretDetail.TextChanged, cboCategory.SelectedIndexChanged
         errProvider.SetError(DirectCast(sender, Control), "")
+    End Sub
+    Private Sub EnablePhotoDrop(sender As Object, e As EventArgs) Handles MyBase.Load
+        picItem.AllowDrop = True
+    End Sub
+
+    Private Sub picItem_DragEnter(sender As Object, e As DragEventArgs) Handles picItem.DragEnter
+        If e.Data.GetDataPresent(DataFormats.FileDrop) Then
+            e.Effect = DragDropEffects.Copy
+        Else
+            e.Effect = DragDropEffects.None
+        End If
+    End Sub
+
+    Private Sub picItem_DragDrop(sender As Object, e As DragEventArgs) Handles picItem.DragDrop
+        Dim files() As String = CType(e.Data.GetData(DataFormats.FileDrop), String())
+        Dim allowed() As String = {".jpg", ".jpeg", ".png", ".bmp"}
+        Dim ext As String = Path.GetExtension(files(0)).ToLower()
+
+        If Array.IndexOf(allowed, ext) = -1 Then
+            MessageBox.Show("Please drop a .jpg, .png or .bmp image.")
+            Return
+        End If
+
+        Try
+            Using original As Image = Image.FromFile(files(0))
+                picItem.SizeMode = PictureBoxSizeMode.Zoom
+                picItem.Image = New Bitmap(original)
+            End Using
+            selectedPhotoPath = files(0)
+        Catch ex As Exception
+            MessageBox.Show("That file could not be opened as an image.")
+        End Try
     End Sub
 End Class
