@@ -11,6 +11,7 @@
     Private ReadOnly lblTotal As New Label()
     Private ReadOnly lblUnclaimed As New Label()
     Private ReadOnly lblReturned As New Label()
+    Private ReadOnly pnlHighlight As New Panel()
     Private ReadOnly pnlBarFill As New Panel()
     Private ReadOnly barTrack As New Panel()
     Private ReadOnly tmrClock As New System.Windows.Forms.Timer()
@@ -65,14 +66,26 @@
                 .Text = "   " & names(i), .Name = "btn" & names(i).Replace(" ", ""),
                 .FlatStyle = FlatStyle.Flat, .ForeColor = Color.White, .BackColor = baseColor,
                 .TextAlign = ContentAlignment.MiddleLeft, .Font = New Font("Segoe UI", 11),
-                .Size = New Size(200, 50), .Location = New Point(0, 20 + i * 52)
+                .Size = New Size(195, 50), .Location = New Point(5, 20 + i * 52)
             }
             b.FlatAppearance.BorderSize = 0
             tip.SetToolTip(b, tips(i))
-            AddHandler b.MouseEnter, Sub(s, ev) DirectCast(s, Button).BackColor = hoverColor
-            AddHandler b.MouseLeave, Sub(s, ev) DirectCast(s, Button).BackColor = baseColor
+            AddHandler b.MouseEnter, Sub(s, ev)
+                                         Dim btn = DirectCast(s, Button)
+                                         btn.BackColor = hoverColor
+                                         pnlHighlight.Location = New Point(0, btn.Top)
+                                         pnlHighlight.Visible = True
+                                     End Sub
+            AddHandler b.MouseLeave, Sub(s, ev)
+                                         DirectCast(s, Button).BackColor = baseColor
+                                         pnlHighlight.Visible = False
+                                     End Sub
             AddHandler b.Click, AddressOf NavClick
             sidebar.Controls.Add(b)
+            pnlHighlight.Size = New Size(5, 50)
+            pnlHighlight.BackColor = Color.Orange
+            pnlHighlight.Visible = False
+            sidebar.Controls.Add(pnlHighlight)
         Next
 
         ' ---- timer, KPIs, events ----
@@ -142,7 +155,7 @@
             Case "btnReport"
                 OpenForm("frmReport")
             Case "btnLogout"
-                If MessageBox.Show("Sign out now?", "Logout", MessageBoxButtons.YesNo, MessageBoxIcon.Question) = DialogResult.Yes Then
+                If AskConfirm("Sign out?", "You will return to the login screen.") Then
                     CurrentUserID = 0 : CurrentUsername = "" : CurrentRole = ""
                     RemoveHandler ItemsChanged, AddressOf RefreshKPIs
                     tmrClock.Stop()
@@ -152,6 +165,34 @@
                 End If
         End Select
     End Sub
+    Private Function AskConfirm(title As String, message As String) As Boolean
+        Using dlg As New Form()
+            dlg.FormBorderStyle = FormBorderStyle.None
+            dlg.StartPosition = FormStartPosition.CenterParent
+            dlg.ShowInTaskbar = False
+            dlg.Size = New Size(360, 180)
+            dlg.BackColor = Color.FromArgb(30, 41, 59)
+
+            Dim lblT As New Label With {.Text = title, .ForeColor = Color.White,
+            .Font = New Font("Segoe UI", 14, FontStyle.Bold), .AutoSize = True, .Location = New Point(25, 22)}
+            Dim lblM As New Label With {.Text = message, .ForeColor = Color.LightGray,
+            .Font = New Font("Segoe UI", 10), .AutoSize = True, .Location = New Point(25, 70)}
+            Dim btnYes As New Button With {.Text = "Yes, sign out", .DialogResult = DialogResult.Yes,
+            .BackColor = Color.OrangeRed, .ForeColor = Color.White, .FlatStyle = FlatStyle.Flat,
+            .Size = New Size(150, 38), .Location = New Point(25, 118)}
+            Dim btnNo As New Button With {.Text = "Cancel", .DialogResult = DialogResult.Cancel,
+            .BackColor = Color.FromArgb(71, 85, 105), .ForeColor = Color.White, .FlatStyle = FlatStyle.Flat,
+            .Size = New Size(130, 38), .Location = New Point(190, 118)}
+            btnYes.FlatAppearance.BorderSize = 0
+            btnNo.FlatAppearance.BorderSize = 0
+
+            dlg.Controls.AddRange(New Control() {lblT, lblM, btnYes, btnNo})
+            dlg.AcceptButton = btnYes
+            dlg.CancelButton = btnNo
+
+            Return dlg.ShowDialog(Me) = DialogResult.Yes
+        End Using
+    End Function
 
     Private Sub ShowDashboard()
         For i As Integer = content.Controls.Count - 1 To 0 Step -1
