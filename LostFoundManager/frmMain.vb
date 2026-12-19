@@ -11,6 +11,8 @@
     Private ReadOnly lblTotal As New Label()
     Private ReadOnly lblUnclaimed As New Label()
     Private ReadOnly lblReturned As New Label()
+    Private ReadOnly pnlBarFill As New Panel()
+    Private ReadOnly barTrack As New Panel()
     Private ReadOnly tmrClock As New System.Windows.Forms.Timer()
     Private ReadOnly tip As New ToolTip()
     Private ReadOnly baseColor As Color = Color.FromArgb(30, 41, 59)
@@ -25,7 +27,7 @@
         content = New Panel With {.Dock = DockStyle.Fill, .BackColor = Color.FromArgb(241, 245, 249)}
         pnlDash = New Panel With {.Dock = DockStyle.Fill, .BackColor = Color.Transparent}
         content.Controls.Add(pnlDash)
-        Dim header As New Panel With {.Dock = DockStyle.Top, .Height = 75, .BackColor = Color.White}
+        Dim header As New Panel With {.Dock = DockStyle.Top, .Height = 85, .BackColor = Color.White}
         Dim sidebar As New Panel With {.Dock = DockStyle.Left, .Width = 200, .BackColor = baseColor}
         Controls.Add(content)
         Controls.Add(header)
@@ -42,6 +44,13 @@
         lblClock.Anchor = AnchorStyles.Top Or AnchorStyles.Right
         lblClock.Location = New Point(560, 14)
         header.Controls.AddRange(New Control() {lblHello, lblCohort, lblClock})
+        barTrack.Size = New Size(300, 8)
+        barTrack.Location = New Point(20, 68)
+        barTrack.BackColor = Color.Gainsboro
+        pnlBarFill.Dock = DockStyle.Left
+        pnlBarFill.Width = 0
+        barTrack.Controls.Add(pnlBarFill)
+        header.Controls.Add(barTrack)
 
         ' ---- KPI cards ----
         pnlDash.Controls.Add(MakeCard("Total items", lblTotal, 30, Color.FromArgb(59, 130, 246)))
@@ -105,6 +114,14 @@
         Dim day As Integer = CInt((Date.Today - CohortStartDate).TotalDays) + 1
         day = Math.Max(1, Math.Min(day, 14))
         lblCohort.Text = $"Cohort Day {day} of 14"
+        pnlBarFill.Width = CInt(barTrack.Width * day / 14)
+        If day >= 12 Then
+            pnlBarFill.BackColor = Color.OrangeRed
+        ElseIf day >= 8 Then
+            pnlBarFill.BackColor = Color.Orange
+        Else
+            pnlBarFill.BackColor = Color.SeaGreen
+        End If
         If day >= 12 Then
             lblCohort.ForeColor = Color.OrangeRed
             lblCohort.Text &= "  -  prepare unclaimed items for handover!"
