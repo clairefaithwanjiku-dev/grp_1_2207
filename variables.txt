@@ -10,9 +10,9 @@ Naming convention
       (txtUsername, btnLogin, dgvItems)
   - Names describe the data. No abbreviations like "usr" or "pwd".
 
-==================================================
+
 GROUP 1: LOGIN / AUTHENTICATION
-==================================================
+
 Dim username As String
   - Text identifier chosen by the user. It may mix letters, digits and
     symbols, so it cannot be a number.
@@ -36,9 +36,8 @@ Dim lastLoginTime As DateTime
   - Needs real date and time comparison and formatting, which a String
     cannot do safely.
 
-==================================================
 GROUP 2: STUDENT DETAILS
-==================================================
+
 Dim studentId As String
   - Registration numbers like C025-01-1224/2026 contain letters, dashes
     and slashes. We never do arithmetic on them, so String.
@@ -57,9 +56,8 @@ Dim phoneNumber As String
 Dim email As String
   - Text containing @ and dots.
 
-==================================================
 GROUP 3: ITEM DETAILS (LOST / FOUND)
-==================================================
+
 Dim itemId As Integer
   - Unique whole number, auto-incremented, quick to compare and index.
     (Becomes the primary key if a database is used.)
@@ -86,9 +84,9 @@ Dim dateReported As DateTime
 Dim isClaimed As Boolean
   - Claimed or not. A simple yes/no flag.
 
-==================================================
+
 GROUP 4: EVENT / SYSTEM
-==================================================
+
 Dim eventName As String
   - Text name of the two-week cohort event.
 
@@ -102,3 +100,27 @@ Const EVENT_DURATION_DAYS As Integer = 14
 
 Dim totalItemsReported As Integer
   - Counter for the dashboard. Whole number that only increases.
+
+Dim selectedPhotoPath As String
+  - Full path of the photo picked with Upload Photo. Kept until Save copies it.
+
+Dim errProvider As New ErrorProvider()
+  - Shows the red error icon beside any empty required field.
+
+Dim categoryHints As New Dictionary(Of String, String)
+  - Maps each category to the hint shown under the Category box.
+
+Dim errors As New List(Of String)
+  - Names of the fields that failed validation on this click.
+
+Dim nextNum As Integer
+  - Next item number, worked out from the highest existing ItemID.
+
+Dim newItemID As String
+  - The new ID in the form LF-001, LF-002 and so on.
+
+Dim savedPhoto As String
+  - Relative path of the photo copied into the Photos folder.
+
+Dim chosen As String
+  - The category currently selected, used to look up its hint.
